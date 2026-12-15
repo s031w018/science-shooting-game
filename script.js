@@ -1,189 +1,411 @@
-
 /* =========================
-   問題データ
+   難易度別の問題データと制限時間
+   displayMode:
+     "both"        -> 化学式＋物質名を表示（初級向け）
+     "formulaOnly" -> 化学式だけを表示して考えさせる
+     "nameOnly"    -> 物質名だけを表示して化学式を想像させる
 ========================= */
 
-const questions = [
-    {
-        question: "水素(H)を含む物質をすべて撃て！",
-        requiredAtom: "H",
-        answers: ["H2O", "NH3", "CH4"],
-        targets: [
-            { name: "H2O", label: "水", elements: ["H", "O"] },
-            { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
-            { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
-            { name: "O2", label: "酸素", elements: ["O"] },
-            { name: "CH4", label: "メタン", elements: ["C", "H"] },
-            { name: "NaCl", label: "食塩", elements: ["Na", "Cl"] }
+const gameData = {
+    easy: {
+        label: "初級",
+        timeLimit: 60,
+        questions: [
+            {
+                question: "水素(H)を含む物質をすべて撃て！",
+                requiredAtom: "H",
+                displayMode: "both",
+                answers: ["H2O", "NH3", "CH4"],
+                targets: [
+                    { name: "H2O", label: "水", elements: ["H", "O"] },
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
+                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
+                    { name: "O2", label: "酸素", elements: ["O"] },
+                    { name: "CH4", label: "メタン", elements: ["C", "H"] },
+                    { name: "NaCl", label: "食塩", elements: ["Na", "Cl"] }
+                ]
+            },
+            {
+                question: "酸素(O)を含む物質をすべて撃て！",
+                requiredAtom: "O",
+                displayMode: "both",
+                answers: ["H2O", "CO2", "O2"],
+                targets: [
+                    { name: "H2O", label: "水", elements: ["H", "O"] },
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
+                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
+                    { name: "O2", label: "酸素", elements: ["O"] },
+                    { name: "CH4", label: "メタン", elements: ["C", "H"] },
+                    { name: "NaCl", label: "食塩", elements: ["Na", "Cl"] }
+                ]
+            },
+            {
+                question: "炭素(C)を含む物質をすべて撃て！",
+                requiredAtom: "C",
+                displayMode: "both",
+                answers: ["CO2", "CH4"],
+                targets: [
+                    { name: "H2O", label: "水", elements: ["H", "O"] },
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
+                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
+                    { name: "O2", label: "酸素", elements: ["O"] },
+                    { name: "CH4", label: "メタン", elements: ["C", "H"] },
+                    { name: "NaCl", label: "食塩", elements: ["Na", "Cl"] }
+                ]
+            }
         ]
     },
-    {
-        question: "酸素(O)を含む物質をすべて撃て！",
-        requiredAtom: "O",
-        answers: ["H2O", "CO2", "O2"],
-        targets: [
-            { name: "H2O", label: "水", elements: ["H", "O"] },
-            { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
-            { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
-            { name: "O2", label: "酸素", elements: ["O"] },
-            { name: "CH4", label: "メタン", elements: ["C", "H"] },
-            { name: "NaCl", label: "食塩", elements: ["Na", "Cl"] }
+    normal: {
+        label: "中級",
+        timeLimit: 45,
+        questions: [
+            {
+                question: "【式から考えよう】炭素(C)を含む物質をすべて撃て！",
+                requiredAtom: "C",
+                displayMode: "formulaOnly",
+                answers: ["CO2", "CH4", "C2H5OH"],
+                targets: [
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
+                    { name: "H2SO4", label: "硫酸", elements: ["H", "S", "O"] },
+                    { name: "CH4", label: "メタン", elements: ["C", "H"] },
+                    { name: "NO2", label: "二酸化窒素", elements: ["N", "O"] },
+                    { name: "C2H5OH", label: "エタノール", elements: ["C", "H", "O"] },
+                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] }
+                ]
+            },
+            {
+                question: "【物質名から考えよう】水素(H)を含む物質をすべて撃て！",
+                requiredAtom: "H",
+                displayMode: "nameOnly",
+                answers: ["NH3", "CH4", "エタノール"],
+                targets: [
+                    { name: "H2O", label: "水", elements: ["H", "O"] },
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
+                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
+                    { name: "O2", label: "酸素", elements: ["O"] },
+                    { name: "CH4", label: "メタン", elements: ["C", "H"] },
+                    { name: "C2H5OH", label: "エタノール", elements: ["C", "H", "O"] }
+                ]
+            },
+            {
+                question: "【式から考えよう】窒素(N)を含む物質をすべて撃て！",
+                requiredAtom: "N",
+                displayMode: "formulaOnly",
+                answers: ["NH3", "NO2", "HNO3"],
+                targets: [
+                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
+                    { name: "NO2", label: "二酸化窒素", elements: ["N", "O"] },
+                    { name: "CH4", label: "メタン", elements: ["C", "H"] },
+                    { name: "HNO3", label: "硝酸", elements: ["H", "N", "O"] },
+                    { name: "H2O", label: "水", elements: ["H", "O"] }
+                ]
+            }
+        ]
+    },
+    hard: {
+        label: "上級",
+        timeLimit: 35,
+        questions: [
+            {
+                question: "【物質名から考えよう】酸素(O)を含む物質をすべて撃て！",
+                requiredAtom: "O",
+                displayMode: "nameOnly",
+                answers: ["二酸化炭素", "硝酸", "酢酸", "過酸化水素"],
+                targets: [
+                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
+                    { name: "HNO3", label: "硝酸", elements: ["H", "N", "O"] },
+                    { name: "CH3COOH", label: "酢酸", elements: ["C", "H", "O"] },
+                    { name: "CH4", label: "メタン", elements: ["C", "H"] },
+                    { name: "H2O2", label: "過酸化水素", elements: ["H", "O"] }
+                ]
+            },
+            {
+                question: "【式から考えよう】炭素(C)を含む物質をすべて撃て！",
+                requiredAtom: "C",
+                displayMode: "formulaOnly",
+                answers: ["C6H12O6", "CH3COOH", "C2H5OH"],
+                targets: [
+                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
+                    { name: "C6H12O6", label: "グルコース", elements: ["C", "H", "O"] },
+                    { name: "HNO3", label: "硝酸", elements: ["H", "N", "O"] },
+                    { name: "CH3COOH", label: "酢酸", elements: ["C", "H", "O"] },
+                    { name: "H2O2", label: "過酸化水素", elements: ["H", "O"] },
+                    { name: "C2H5OH", label: "エタノール", elements: ["C", "H", "O"] }
+                ]
+            },
+            {
+                question: "【物質名から考えよう】窒素(N)を含む物質をすべて撃て！",
+                requiredAtom: "N",
+                displayMode: "nameOnly",
+                answers: ["アンモニア", "二酸化窒素", "硝酸"],
+                targets: [
+                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
+                    { name: "C6H12O6", label: "グルコース", elements: ["C", "H", "O"] },
+                    { name: "HNO3", label: "硝酸", elements: ["H", "N", "O"] },
+                    { name: "CH3COOH", label: "酢酸", elements: ["C", "H", "O"] },
+                    { name: "NO2", label: "二酸化窒素", elements: ["N", "O"] },
+                    { name: "H2O2", label: "過酸化水素", elements: ["H", "O"] }
+                ]
+            }
         ]
     }
-];
+};
 
+/* =========================
+   ヘルパー関数
+========================= */
+
+function formatFormula(text) {
+    return text.replace(/([A-Za-z\)])(\d+)/g, "$1<sub>$2</sub>");
+}
+
+function shuffleArray(array) {
+    const copied = [...array];
+    for (let i = copied.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copied[i], copied[j]] = [copied[j], copied[i]];
+    }
+    return copied;
+}
+
+function getTargetKey(target, displayMode) {
+    return displayMode === "nameOnly" ? target.label : target.name;
+}
+
+function getTargetButtonHtml(target, displayMode) {
+    if (displayMode === "formulaOnly") {
+        return formatFormula(target.name);
+    }
+    if (displayMode === "nameOnly") {
+        return target.label;
+    }
+    return formatFormula(target.name) + "<small>" + target.label + "</small>";
+}
+
+function getTargetReadableText(target) {
+    return formatFormula(target.name) + "（" + target.label + "）";
+}
 
 /* =========================
    ゲーム変数
 ========================= */
 
+let currentLevel = "easy";
+let currentQuestions = [];
 let currentQuestion = 0;
 let score = 0;
+let life = 3;
+let timeLeft = 60;
+let timerInterval = null;
+
 let remainingAnswers = [];
+let wrongHistory = [];
 let selectedAtom = null;
 let isTransitioning = false;
-
+let isGameOver = false;
 
 /* =========================
    HTML要素
 ========================= */
 
+const gameContainer = document.querySelector(".game-container");
 const titleScreen = document.getElementById("title-screen");
 const modeScreen = document.getElementById("mode-screen");
+const difficultyScreen = document.getElementById("difficulty-screen");
 const gameScreen = document.getElementById("game-screen");
 
+const modeTitleElement = document.getElementById("mode-title");
 const targetArea = document.getElementById("target-area");
+const reviewArea = document.getElementById("review-area");
 const questionElement = document.getElementById("question");
 const messageElement = document.getElementById("message");
 
 const scoreElement = document.getElementById("score");
-const questionNumberElement =
-    document.getElementById("question-number");
-
+const timeElement = document.getElementById("time");
+const lifeElement = document.getElementById("life");
+const questionNumberElement = document.getElementById("question-number");
 const remainingElement = document.getElementById("remaining");
-
-const selectedAtomElement =
-    document.getElementById("selected-atom");
+const selectedAtomElement = document.getElementById("selected-atom");
 
 const gun = document.getElementById("gun");
+const gunBarrel = document.querySelector(".gun-barrel");
 const atomButtons = document.querySelectorAll(".atom-button");
-
 
 /* =========================
    画面切り替え
 ========================= */
 
 function showScreen(screen) {
-
     titleScreen.classList.add("hidden");
     modeScreen.classList.add("hidden");
+    difficultyScreen.classList.add("hidden");
     gameScreen.classList.add("hidden");
 
-    screen.classList.remove("hidden");
+    if (screen) {
+        screen.classList.remove("hidden");
+    }
 }
 
-document.getElementById("start-button")
-    .addEventListener("click", function () {
-        showScreen(modeScreen);
+document.getElementById("start-button").addEventListener("click", function () {
+    showScreen(modeScreen);
+});
+
+document.getElementById("element-button").addEventListener("click", function () {
+    showScreen(difficultyScreen);
+});
+
+document.querySelectorAll(".difficulty-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        currentLevel = btn.dataset.level;
+        startGame();
     });
+});
 
-document.getElementById("element-button")
-    .addEventListener("click", function () {
+document.getElementById("back-to-mode").addEventListener("click", function () {
+    showScreen(modeScreen);
+});
 
-        currentQuestion = 0;
-        score = 0;
-
-        scoreElement.textContent = score;
-
-        showScreen(gameScreen);
-        loadQuestion();
-    });
-
-document.getElementById("back-button")
-    .addEventListener("click", function () {
+document.querySelectorAll(".back-to-title, #back-button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        stopTimer();
+        resetGunBarrel();
         showScreen(titleScreen);
     });
+});
 
+/* =========================
+   ゲーム開始・初期化
+========================= */
+
+function startGame() {
+    const levelData = gameData[currentLevel];
+
+    currentQuestions = shuffleArray(levelData.questions);
+    currentQuestion = 0;
+    score = 0;
+    life = 3;
+    timeLeft = levelData.timeLimit;
+    wrongHistory = [];
+    isGameOver = false;
+
+    reviewArea.innerHTML = "";
+    reviewArea.classList.add("hidden");
+    targetArea.classList.remove("hidden");
+
+    modeTitleElement.textContent = "ELEMENT MODE（" + levelData.label + "）";
+    scoreElement.textContent = score;
+    timeElement.textContent = timeLeft;
+    updateLifeDisplay();
+    resetGunBarrel();
+
+    document.querySelector(".control-area").classList.remove("hidden");
+
+    showScreen(gameScreen);
+    loadQuestion();
+    startTimer();
+}
+
+/* =========================
+   タイマー処理
+========================= */
+
+function startTimer() {
+    stopTimer();
+    timerInterval = setInterval(function () {
+        if (isGameOver) return;
+
+        timeLeft--;
+        timeElement.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            timeLeft = 0;
+            timeElement.textContent = 0;
+            endGame("GAME OVER...", "時間切れ！");
+        }
+    }, 1000);
+}
+
+function stopTimer() {
+    if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+}
+
+/* =========================
+   ライフ表示更新
+========================= */
+
+function updateLifeDisplay() {
+    const maxLife = 3;
+    const filledHearts = "♥".repeat(Math.max(0, life));
+    const emptyHearts = "♡".repeat(Math.max(0, maxLife - life));
+    lifeElement.textContent = filledHearts + emptyHearts;
+}
 
 /* =========================
    原子の球を選択
 ========================= */
 
 atomButtons.forEach(function (button) {
-
     button.addEventListener("click", function () {
+        if (isGameOver) return;
 
         selectedAtom = button.dataset.atom;
 
-        // 選択状態を更新
         atomButtons.forEach(function (item) {
             item.classList.remove("selected");
         });
-
         button.classList.add("selected");
 
-        selectedAtomElement.textContent =
-            "選択中：" + selectedAtom;
-
-        messageElement.textContent =
-            selectedAtom + " の球を選択しました！的を狙おう！";
+        selectedAtomElement.textContent = "選択中：" + selectedAtom;
+        messageElement.textContent = selectedAtom + " の球を選択しました！的を狙おう！";
     });
-
 });
-
 
 /* =========================
    問題を読み込む
 ========================= */
 
 function loadQuestion() {
-
     isTransitioning = false;
 
-    if (currentQuestion >= questions.length) {
-        finishGame();
+    if (currentQuestion >= currentQuestions.length) {
+        endGame("GAME CLEAR!", "すべての問題をクリアしました！");
         return;
     }
 
-    const data = questions[currentQuestion];
+    const data = currentQuestions[currentQuestion];
+    const displayMode = data.displayMode || "both";
 
-    questionElement.textContent = data.question;
-
-    questionNumberElement.textContent =
-        currentQuestion + 1;
+    questionElement.innerHTML = formatFormula(data.question);
+    questionNumberElement.textContent = currentQuestion + 1;
 
     remainingAnswers = [...data.answers];
-
     updateRemaining();
 
-    // 原子の球を選び直す
     selectedAtom = null;
-
     selectedAtomElement.textContent = "選択中：なし";
-
     atomButtons.forEach(function (button) {
         button.classList.remove("selected");
     });
 
-    messageElement.textContent =
-        "問題に合った原子の球を選ぼう！";
-
+    messageElement.textContent = "問題に合った原子の球を選ぼう！";
     targetArea.innerHTML = "";
 
-    // 的の順番をランダムにする
-    const shuffledTargets = [...data.targets]
-        .sort(() => Math.random() - 0.5);
+    const shuffledTargets = shuffleArray(data.targets);
 
     shuffledTargets.forEach(function (target) {
-
         const button = document.createElement("button");
-
+        button.type = "button";
         button.className = "target";
+        if (displayMode === "nameOnly") {
+            button.classList.add("name-only");
+        }
 
-        button.innerHTML = `
-            ${target.name}
-            <small>${target.label}</small>
-        `;
+        button.innerHTML = getTargetButtonHtml(target, displayMode);
 
         button.addEventListener("click", function () {
             checkAnswer(target, button);
@@ -193,18 +415,34 @@ function loadQuestion() {
     });
 }
 
-
 /* =========================
-   発射アニメーション
+   大砲の回転と発射アニメーション
 ========================= */
 
-function shootProjectile(targetButton) {
+function aimAndShoot(targetButton) {
+    const gunPosition = gun.getBoundingClientRect();
+    const targetPosition = targetButton.getBoundingClientRect();
+
+    const startX = gunPosition.left + gunPosition.width / 2 - 10;
+    const startY = gunPosition.top + 5;
+    const endX = targetPosition.left + targetPosition.width / 2 - 10;
+    const endY = targetPosition.top + targetPosition.height / 2 - 10;
+
+    const dx = endX - startX;
+    const dy = startY - endY;
+    const rawAngle = (Math.atan2(dx, Math.max(dy, 10)) * 180) / Math.PI;
+    const clampedAngle = Math.max(-55, Math.min(55, rawAngle));
+
+    if (gunBarrel) {
+        gunBarrel.style.transform = "rotate(" + clampedAngle.toFixed(1) + "deg)";
+        setTimeout(function () {
+            resetGunBarrel();
+        }, 320);
+    }
 
     const projectile = document.createElement("div");
-
     projectile.className = "projectile";
 
-    // 選択した原子によって球の色を変更
     const colors = {
         H: "#e74c3c",
         O: "#3498db",
@@ -212,33 +450,14 @@ function shootProjectile(targetButton) {
         N: "#9b59b6"
     };
 
-    projectile.style.background =
-        colors[selectedAtom] || "#ffffff";
-
-    const gunPosition = gun.getBoundingClientRect();
-    const targetPosition = targetButton.getBoundingClientRect();
-
-    const startX =
-        gunPosition.left + gunPosition.width / 2 - 10;
-
-    const startY =
-        gunPosition.top + 5;
-
-    const endX =
-        targetPosition.left + targetPosition.width / 2 - 10;
-
-    const endY =
-        targetPosition.top + targetPosition.height / 2 - 10;
-
+    projectile.style.background = colors[selectedAtom] || "#ffffff";
     projectile.style.left = startX + "px";
     projectile.style.top = startY + "px";
 
     document.body.appendChild(projectile);
 
     requestAnimationFrame(function () {
-
-        projectile.style.transform =
-            `translate(${endX - startX}px, ${endY - startY}px)`;
+        projectile.style.transform = "translate(" + (endX - startX) + "px, " + (endY - startY) + "px)";
     });
 
     setTimeout(function () {
@@ -246,128 +465,198 @@ function shootProjectile(targetButton) {
     }, 350);
 }
 
+function resetGunBarrel() {
+    if (gunBarrel) {
+        gunBarrel.style.transform = "rotate(0deg)";
+    }
+}
+
+function triggerScreenShake() {
+    if (!gameContainer) return;
+    gameContainer.classList.remove("screen-shake");
+    void gameContainer.offsetWidth;
+    gameContainer.classList.add("screen-shake");
+    setTimeout(function () {
+        gameContainer.classList.remove("screen-shake");
+    }, 320);
+}
+
+/* =========================
+   誤答履歴の記録と解説メッセージ生成
+========================= */
+
+function recordWrongTarget(target) {
+    const alreadyRecorded = wrongHistory.some(function (item) {
+        return item.name === target.name && item.label === target.label;
+    });
+
+    if (!alreadyRecorded) {
+        wrongHistory.push({
+            name: target.name,
+            label: target.label,
+            elements: [...target.elements]
+        });
+    }
+}
+
+function buildWrongReason(target, requiredAtom) {
+    const readableTarget = getTargetReadableText(target);
+    const elementList = target.elements.join("・");
+
+    if (selectedAtom !== requiredAtom) {
+        return "この問題は「" + requiredAtom + "」を探すよ（選んだ球：" + selectedAtom + "）";
+    }
+    if (!target.elements.includes(requiredAtom)) {
+        return readableTarget + " は " + elementList + " でできていて「" + requiredAtom + "」は含まれないよ";
+    }
+    return readableTarget + " はすでに撃破済みだよ！";
+}
 
 /* =========================
    正解・不正解の判定
 ========================= */
 
 function checkAnswer(target, button) {
+    if (isTransitioning || isGameOver) return;
+    if (button.classList.contains("correct") || button.classList.contains("wrong")) return;
 
-    if (isTransitioning) return;
-
-    if (button.classList.contains("correct")) return;
-
-    // 原子の球が未選択の場合
     if (!selectedAtom) {
-
-        messageElement.textContent =
-            "先に原子の球を選択してください！";
-
+        messageElement.textContent = "先に原子の球を選択してください！";
         return;
     }
 
-    // 発射アニメーション
-    shootProjectile(button);
+    aimAndShoot(button);
 
-    const requiredAtom =
-        questions[currentQuestion].requiredAtom;
+    const currentData = currentQuestions[currentQuestion];
+    const requiredAtom = currentData.requiredAtom;
+    const displayMode = currentData.displayMode || "both";
+    const targetKey = getTargetKey(target, displayMode);
 
-    // 選択した球と的が正しいか確認
     const isCorrect =
         selectedAtom === requiredAtom &&
         target.elements.includes(requiredAtom) &&
-        remainingAnswers.includes(target.name);
+        remainingAnswers.includes(targetKey);
 
     if (isCorrect) {
-
-        // 正解
-        button.classList.add("correct");
+        button.classList.add("correct", "pop");
+        setTimeout(function () {
+            button.classList.remove("pop");
+        }, 320);
 
         score += 100;
-
         scoreElement.textContent = score;
 
-        remainingAnswers = remainingAnswers.filter(
-            answer => answer !== target.name
-        );
+        remainingAnswers = remainingAnswers.filter(function (answer) {
+            return answer !== targetKey;
+        });
 
-        messageElement.textContent =
-            "命中！正解！ +100点";
-
+        const readableTarget = getTargetReadableText(target);
+        messageElement.innerHTML =
+            "正解！+100点｜" + readableTarget + " は " + target.elements.join("・") + " からできているよ";
         updateRemaining();
 
-        // すべて正解した場合
         if (remainingAnswers.length === 0) {
-
             isTransitioning = true;
-
-            messageElement.textContent =
-                "全問正解！次の問題へ！";
+            setTimeout(function () {
+                messageElement.textContent = "全問正解！次の問題へ！";
+            }, 450);
 
             setTimeout(function () {
                 currentQuestion++;
                 loadQuestion();
-            }, 1200);
+            }, 1350);
         }
 
     } else {
-
-        // 不正解
         button.classList.add("wrong");
+        triggerScreenShake();
+        recordWrongTarget(target);
 
-        messageElement.textContent =
-            "残念！違う的だよ！";
+        life--;
+        updateLifeDisplay();
+
+        if (life <= 0) {
+            endGame("GAME OVER...", "ライフがなくなった！");
+            return;
+        }
+
+        const reasonText = buildWrongReason(target, requiredAtom);
+        messageElement.innerHTML = "ライフ-1｜" + reasonText;
 
         setTimeout(function () {
             button.classList.remove("wrong");
-        }, 500);
+        }, 550);
     }
 }
-
 
 /* =========================
    残りの正解数
 ========================= */
 
 function updateRemaining() {
-
-    remainingElement.textContent =
-        "正解はあと " + remainingAnswers.length + " 個";
+    remainingElement.textContent = "正解はあと " + remainingAnswers.length + " 個";
 }
-
 
 /* =========================
-   ゲーム終了
+   終了時のふりかえり一覧を描画
 ========================= */
 
-function finishGame() {
+function renderReviewArea() {
+    reviewArea.innerHTML = "";
 
-    questionElement.textContent = "GAME CLEAR!";
+    if (wrongHistory.length === 0) {
+        reviewArea.innerHTML =
+            '<p class="review-perfect">ノーミス！間違えた物質はありませんでした。</p>';
+        reviewArea.classList.remove("hidden");
+        return;
+    }
 
+    const title = document.createElement("p");
+    title.className = "review-title";
+    title.textContent = "今回のふりかえり（間違えた物質）";
+    reviewArea.appendChild(title);
+
+    const list = document.createElement("ul");
+    list.className = "review-list";
+
+    wrongHistory.forEach(function (item) {
+        const li = document.createElement("li");
+        li.className = "review-item";
+
+        const substanceSpan = document.createElement("span");
+        substanceSpan.className = "review-substance";
+        substanceSpan.innerHTML = formatFormula(item.name) + "（" + item.label + "）";
+
+        const elementsSpan = document.createElement("span");
+        elementsSpan.className = "review-elements";
+        elementsSpan.textContent = "構成元素：" + item.elements.join("・");
+
+        li.appendChild(substanceSpan);
+        li.appendChild(elementsSpan);
+        list.appendChild(li);
+    });
+
+    reviewArea.appendChild(list);
+    reviewArea.classList.remove("hidden");
+}
+
+/* =========================
+   ゲーム終了処理（ゲームオーバー・クリア共通）
+========================= */
+
+function endGame(titleText, reasonText) {
+    isGameOver = true;
+    stopTimer();
+    resetGunBarrel();
+
+    questionElement.textContent = titleText;
     targetArea.innerHTML = "";
+    targetArea.classList.add("hidden");
 
-    messageElement.textContent =
-        "最終スコア：" + score + "点";
-
-    remainingElement.textContent =
-        "すべての問題をクリアしました！";
-
-    selectedAtomElement.textContent =
-        "お疲れさまでした！";
+    remainingElement.textContent = reasonText;
+    messageElement.textContent = "最終スコア：" + score + "点";
+    selectedAtomElement.textContent = "また挑戦してね！";
 
     document.querySelector(".control-area").classList.add("hidden");
+    renderReviewArea();
 }
-document.getElementById("element-button")
-    .addEventListener("click", function () {
-
-        currentQuestion = 0;
-        score = 0;
-
-        scoreElement.textContent = score;
-
-        document.querySelector(".control-area")
-            .classList.remove("hidden");
-
-        showScreen(gameScreen);
-        loadQuestion();
-    });
