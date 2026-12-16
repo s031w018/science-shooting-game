@@ -8,9 +8,9 @@ body {
     margin: 0;
     min-height: 100vh;
     min-height: 100svh;
-    font-family: sans-serif;
-    background: linear-gradient(160deg, #101936, #243b67);
-    color: white;
+    font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    background: linear-gradient(160deg, #23355c, #3a578c 55%, #4b4f82);
+    color: #f8fafc;
     text-align: center;
 }
 
@@ -36,12 +36,13 @@ body {
 }
 
 h1 {
-    color: #70e1ff;
+    color: #bae6fd;
     font-size: clamp(28px, 7vw, 45px);
+    text-shadow: 0 3px 12px rgba(15, 23, 42, 0.25);
 }
 
 h2 {
-    color: #70e1ff;
+    color: #bae6fd;
 }
 
 /* 化学式が縦に折り返されるのを防止 */
@@ -65,22 +66,30 @@ button {
 .menu-btn,
 .back-button {
     border: none;
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 14px 25px;
-    background: #38bdf8;
-    color: #10213d;
+    background: #7dd3fc;
+    color: #172554;
     font-size: 17px;
     font-weight: bold;
     margin: 10px;
     min-width: 220px;
+    box-shadow: 0 4px 0 #38bdf8;
+    transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.menu-btn:active,
+.back-button:active {
+    transform: translateY(2px);
 }
 
 .back-button {
-    background: #64748b;
-    color: white;
+    background: #7c8fb0;
+    color: #ffffff;
     font-size: 14px;
     padding: 10px 20px;
     min-width: 160px;
+    box-shadow: 0 3px 0 #5b6d8c;
 }
 
 .difficulty-buttons {
@@ -91,26 +100,33 @@ button {
 }
 
 .difficulty-btn.easy {
-    background: #4ade80;
+    background: #86efac;
+    color: #14532d;
+    box-shadow: 0 4px 0 #4ade80;
 }
 
 .difficulty-btn.normal {
-    background: #facc15;
+    background: #fde68a;
+    color: #451a03;
+    box-shadow: 0 4px 0 #facc15;
 }
 
 .difficulty-btn.hard {
-    background: #f87171;
-    color: white;
+    background: #fca5a5;
+    color: #450a0a;
+    box-shadow: 0 4px 0 #f87171;
 }
 
 .game-info {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 5px;
-    background: #1e3155;
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
     padding: 10px 4px;
     font-size: 11px;
+    color: #e2e8f0;
 }
 
 .game-info span {
@@ -118,28 +134,31 @@ button {
     margin-top: 4px;
     font-size: 19px;
     font-weight: bold;
+    color: #ffffff;
 }
 
 .life-hearts {
-    color: #ff6b9d;
+    color: #fda4af;
     letter-spacing: 2px;
-    text-shadow: 0 0 8px rgba(255, 107, 157, 0.5);
+    text-shadow: 0 0 8px rgba(253, 164, 175, 0.45);
 }
 
 .question-area {
-    background: #263e68;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 10px;
-    border-radius: 14px;
+    border-radius: 16px;
     margin: 10px 0;
 }
 
 .question-area h2 {
     font-size: 13px;
     margin: 2px;
+    color: #e0f2fe;
 }
 
 #question {
-    color: #ffe66d;
+    color: #fef08a;
     font-size: 16px;
     font-weight: bold;
     margin: 6px 0;
@@ -148,6 +167,7 @@ button {
 #remaining {
     font-size: 13px;
     margin: 2px;
+    color: #f1f5f9;
 }
 
 .target-area {
@@ -162,9 +182,9 @@ button {
     min-width: 0;
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 4px solid #70e1ff;
-    background: #334d7d;
-    color: white;
+    border: 4px solid #bae6fd;
+    background: #47689e;
+    color: #ffffff;
     font-size: clamp(14px, 4vw, 20px);
     font-weight: bold;
     margin: 0;
@@ -175,6 +195,7 @@ button {
     justify-content: center;
     word-break: keep-all;
     line-height: 1.2;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
     transition: background 0.2s, transform 0.15s;
 }
 
@@ -192,12 +213,18 @@ button {
     font-weight: normal;
     margin-top: 4px;
     line-height: 1.1;
+    color: #e0f2fe;
 }
 
 .target.correct {
-    background: #16a34a;
-    border-color: #86efac;
+    background: #4ade80;
+    border-color: #dcfce7;
+    color: #052e16;
     pointer-events: none;
+}
+
+.target.correct small {
+    color: #14532d;
 }
 
 .target.correct.pop {
@@ -205,8 +232,9 @@ button {
 }
 
 .target.wrong {
-    background: #dc2626;
-    border-color: #fca5a5;
+    background: #fb7185;
+    border-color: #ffe4e6;
+    color: #ffffff;
     pointer-events: none;
     animation: shakeAnim 0.35s ease;
 }
@@ -237,8 +265,8 @@ button {
 
 /* 終了時のふりかえり一覧 */
 .review-area {
-    background: #1a2c4c;
-    border: 1px solid #476291;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 14px;
     padding: 12px;
     margin: 10px 0;
@@ -251,14 +279,14 @@ button {
     margin: 0 0 8px 0;
     font-size: 14px;
     font-weight: bold;
-    color: #ff9ebb;
+    color: #fecdd3;
     text-align: center;
 }
 
 .review-perfect {
     margin: 4px 0;
     font-size: 13px;
-    color: #86efac;
+    color: #bbf7d0;
     text-align: center;
     font-weight: bold;
 }
@@ -273,8 +301,8 @@ button {
 }
 
 .review-item {
-    background: #243a61;
-    border-left: 4px solid #f87171;
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 4px solid #fda4af;
     border-radius: 8px;
     padding: 8px 10px;
     font-size: 13px;
@@ -289,7 +317,7 @@ button {
 .review-elements {
     display: block;
     font-size: 12px;
-    color: #ffe66d;
+    color: #fef08a;
     margin-top: 2px;
 }
 
@@ -297,13 +325,14 @@ button {
     min-height: 32px;
     font-size: 13px;
     font-weight: bold;
-    color: #ffe66d;
+    color: #fef08a;
     margin: 6px 0;
     line-height: 1.35;
 }
 
 .control-area {
-    background: #1e3155;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 16px;
     padding: 10px;
     margin-top: 6px;
@@ -312,7 +341,7 @@ button {
 .select-title {
     font-size: 12px;
     margin: 2px 0 6px 0;
-    color: #cbd5e1;
+    color: #e2e8f0;
 }
 
 .loaded-atom-display {
@@ -320,8 +349,8 @@ button {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #283f6b;
-    border: 2px solid #ffe66d;
+    background: rgba(255, 255, 255, 0.14);
+    border: 2px solid #fef08a;
     border-radius: 999px;
     padding: 5px 16px 5px 6px;
     margin-bottom: 4px;
@@ -336,20 +365,20 @@ button {
     justify-content: center;
     font-size: 18px;
     font-weight: bold;
-    color: white;
-    box-shadow: inset -4px -4px 7px #0005,
-                inset 3px 3px 7px #ffffff55;
+    color: #ffffff;
+    box-shadow: inset -4px -4px 7px rgba(0, 0, 0, 0.25),
+                inset 3px 3px 7px rgba(255, 255, 255, 0.45);
 }
 
-.hydrogen { background: #e74c3c; }
-.oxygen   { background: #3498db; }
-.carbon   { background: #444444; }
-.nitrogen { background: #9b59b6; }
+.hydrogen { background: #f87171; }
+.oxygen   { background: #60a5fa; }
+.carbon   { background: #64748b; }
+.nitrogen { background: #c084fc; }
 
 #selected-atom {
     font-size: 14px;
     font-weight: bold;
-    color: #ffe66d;
+    color: #fef08a;
 }
 
 .gun-area {
@@ -370,8 +399,8 @@ button {
     position: absolute;
     width: 20px;
     height: 40px;
-    background: #94a3b8;
-    border: 3px solid #dbeafe;
+    background: #cbd5e1;
+    border: 3px solid #f8fafc;
     border-radius: 7px 7px 2px 2px;
     top: 2px;
     left: 30px;
@@ -383,8 +412,8 @@ button {
     position: absolute;
     width: 52px;
     height: 28px;
-    background: #64748b;
-    border: 3px solid #cbd5e1;
+    background: #94a3b8;
+    border: 3px solid #e2e8f0;
     border-radius: 12px;
     bottom: 9px;
     left: 14px;
@@ -394,7 +423,7 @@ button {
     position: absolute;
     width: 68px;
     height: 9px;
-    background: #38bdf8;
+    background: #7dd3fc;
     border-radius: 10px;
     bottom: 2px;
     left: 6px;
@@ -406,10 +435,10 @@ button {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    border: 2px solid white;
+    border: 2px solid #ffffff;
     pointer-events: none;
     transition: transform 0.3s ease-out;
-    box-shadow: 0 0 12px currentColor;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
 }
 
 @media (max-width: 480px) {
