@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#101936">
     <title>SCIENCE SHOOTER</title>
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -33,9 +33,9 @@
         <h2>DIFFICULTY</h2>
         <p>難易度を選択してください</p>
         <div class="difficulty-buttons">
-            <button type="button" class="difficulty-btn menu-btn easy" data-level="easy">初級（基本・両面表示）</button>
-            <button type="button" class="difficulty-btn menu-btn normal" data-level="normal">中級（式/名どちらかで出題）</button>
-            <button type="button" class="difficulty-btn menu-btn hard" data-level="hard">上級（応用・時間タイト）</button>
+            <button type="button" class="difficulty-btn menu-btn easy" data-level="easy">初級</button>
+            <button type="button" class="difficulty-btn menu-btn normal" data-level="normal">中級</button>
+            <button type="button" class="difficulty-btn menu-btn hard" data-level="hard">上級</button>
         </div>
         <button id="back-to-mode" type="button" class="back-button">モード選択に戻る</button>
     </section>
@@ -61,27 +61,15 @@
         <!-- 終了時のふりかえり一覧 -->
         <div id="review-area" class="review-area hidden"></div>
 
-        <p id="message">原子の球を選択しよう！</p>
+        <p id="message">的をタップして撃ち抜こう！</p>
 
         <div class="control-area">
-            <p class="select-title">原子の球を選択</p>
+            <p class="select-title">装填中の弾</p>
 
-            <div class="atom-selector">
-                <button type="button" class="atom-button" data-atom="H">
-                    <span class="atom-ball hydrogen">H</span>
-                </button>
-                <button type="button" class="atom-button" data-atom="O">
-                    <span class="atom-ball oxygen">O</span>
-                </button>
-                <button type="button" class="atom-button" data-atom="C">
-                    <span class="atom-ball carbon">C</span>
-                </button>
-                <button type="button" class="atom-button" data-atom="N">
-                    <span class="atom-ball nitrogen">N</span>
-                </button>
+            <div class="loaded-atom-display">
+                <span id="loaded-atom-ball" class="atom-ball">?</span>
+                <span id="selected-atom">装填中：なし</span>
             </div>
-
-            <p id="selected-atom">選択中：なし</p>
 
             <div class="gun-area">
                 <div id="gun">
@@ -100,6 +88,6 @@
 
 </main>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
