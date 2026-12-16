@@ -158,10 +158,10 @@ const gameData = {
 ========================= */
 
 const atomConfig = {
-    H: { label: "水素 (H)", className: "hydrogen", color: "#e74c3c" },
-    O: { label: "酸素 (O)", className: "oxygen",   color: "#3498db" },
-    C: { label: "炭素 (C)", className: "carbon",   color: "#444444" },
-    N: { label: "窒素 (N)", className: "nitrogen", color: "#9b59b6" }
+    H: { label: "水素 (H)", className: "hydrogen", color: "#f87171" },
+    O: { label: "酸素 (O)", className: "oxygen",   color: "#60a5fa" },
+    C: { label: "炭素 (C)", className: "carbon",   color: "#64748b" },
+    N: { label: "窒素 (N)", className: "nitrogen", color: "#c084fc" }
 };
 
 /* =========================
@@ -424,14 +424,12 @@ function loadQuestion() {
     const data = currentQuestions[currentQuestion];
     const displayMode = data.displayMode || "both";
 
-    // 問題文中の化学式も折り返さないよう変換
     questionElement.innerHTML = formatFormula(data.question);
     questionNumberElement.textContent = currentQuestion + 1;
 
     remainingAnswers = [...data.answers];
     updateRemaining();
 
-    // 問題に合わせて弾を自動装填
     setLoadedAtom(data.requiredAtom);
 
     messageElement.textContent = data.requiredAtom + " の弾を装填！正解の物質をタップして撃とう！";
