@@ -154,11 +154,24 @@ const gameData = {
 };
 
 /* =========================
+   元素ごとの表示設定
+========================= */
+
+const atomConfig = {
+    H: { label: "水素 (H)", className: "hydrogen", color: "#e74c3c" },
+    O: { label: "酸素 (O)", className: "oxygen",   color: "#3498db" },
+    C: { label: "炭素 (C)", className: "carbon",   color: "#444444" },
+    N: { label: "窒素 (N)", className: "nitrogen", color: "#9b59b6" }
+};
+
+/* =========================
    ヘルパー関数
 ========================= */
 
+// 化学式を縦に折り返さないよう span.formula で包んで下付き変換
 function formatFormula(text) {
-    return text.replace(/([A-Za-z\)])(\d+)/g, "$1<sub>$2</sub>");
+    const formatted = text.replace(/([A-Za-z\)])(\d+)/g, "$1<sub>$2</sub>");
+    return '<span class="formula">' + formatted + "</span>";
 }
 
 function shuffleArray(array) {
@@ -188,7 +201,6 @@ function getTargetReadableText(target) {
     return formatFormula(target.name) + "（" + target.label + "）";
 }
 
-// 構成元素の種類数と化学式の長さから複雑さボーナスを計算する
 function calcComplexityBonus(target) {
     const elementCount = target.elements ? target.elements.length : 1;
     const formulaLength = target.name ? target.name.length : 0;
@@ -212,7 +224,6 @@ function calcComplexityBonus(target) {
     return elementBonus + lengthBonus;
 }
 
-// 現在のコンボ数からコンボボーナスを計算する（2連続目から加算）
 function calcComboBonus(currentCombo) {
     if (currentCombo <= 1) return 0;
     return (currentCombo - 1) * 25;
@@ -260,10 +271,10 @@ const lifeElement = document.getElementById("life");
 const questionNumberElement = document.getElementById("question-number");
 const remainingElement = document.getElementById("remaining");
 const selectedAtomElement = document.getElementById("selected-atom");
+const loadedAtomBall = document.getElementById("loaded-atom-ball");
 
 const gun = document.getElementById("gun");
 const gunBarrel = document.querySelector(".gun-barrel");
-const atomButtons = document.querySelectorAll(".atom-button");
 
 /* =========================
    画面切り替え
@@ -380,24 +391,23 @@ function updateLifeDisplay() {
 }
 
 /* =========================
-   原子の球を選択
+   問題に合わせて弾を自動セット
 ========================= */
 
-atomButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-        if (isGameOver) return;
+function setLoadedAtom(atom) {
+    selectedAtom = atom;
+    const info = atomConfig[atom];
 
-        selectedAtom = button.dataset.atom;
-
-        atomButtons.forEach(function (item) {
-            item.classList.remove("selected");
-        });
-        button.classList.add("selected");
-
-        selectedAtomElement.textContent = "選択中：" + selectedAtom;
-        messageElement.textContent = selectedAtom + " の球を選択しました！的を狙おう！";
-    });
-});
+    loadedAtomBall.className = "atom-ball";
+    if (info) {
+        loadedAtomBall.classList.add(info.className);
+        loadedAtomBall.textContent = atom;
+        selectedAtomElement.textContent = info.label + " の弾";
+    } else {
+        loadedAtomBall.textContent = atom || "?";
+        selectedAtomElement.textContent = atom ? atom + " の弾" : "装填中：なし";
+    }
+}
 
 /* =========================
    問題を読み込む
@@ -414,19 +424,17 @@ function loadQuestion() {
     const data = currentQuestions[currentQuestion];
     const displayMode = data.displayMode || "both";
 
+    // 問題文中の化学式も折り返さないよう変換
     questionElement.innerHTML = formatFormula(data.question);
     questionNumberElement.textContent = currentQuestion + 1;
 
     remainingAnswers = [...data.answers];
     updateRemaining();
 
-    selectedAtom = null;
-    selectedAtomElement.textContent = "選択中：なし";
-    atomButtons.forEach(function (button) {
-        button.classList.remove("selected");
-    });
+    // 問題に合わせて弾を自動装填
+    setLoadedAtom(data.requiredAtom);
 
-    messageElement.textContent = "問題に合った原子の球を選ぼう！";
+    messageElement.textContent = data.requiredAtom + " の弾を装填！正解の物質をタップして撃とう！";
     targetArea.innerHTML = "";
 
     const shuffledTargets = shuffleArray(data.targets);
@@ -477,14 +485,8 @@ function aimAndShoot(targetButton) {
     const projectile = document.createElement("div");
     projectile.className = "projectile";
 
-    const colors = {
-        H: "#e74c3c",
-        O: "#3498db",
-        C: "#444444",
-        N: "#9b59b6"
-    };
-
-    projectile.style.background = colors[selectedAtom] || "#ffffff";
+    const info = atomConfig[selectedAtom];
+    projectile.style.background = info ? info.color : "#ffffff";
     projectile.style.left = startX + "px";
     projectile.style.top = startY + "px";
 
@@ -537,9 +539,6 @@ function buildWrongReason(target, requiredAtom) {
     const readableTarget = getTargetReadableText(target);
     const elementList = target.elements.join("・");
 
-    if (selectedAtom !== requiredAtom) {
-        return "この問題は「" + requiredAtom + "」を探すよ（選んだ球：" + selectedAtom + "）";
-    }
     if (!target.elements.includes(requiredAtom)) {
         return readableTarget + " は " + elementList + " でできていて「" + requiredAtom + "」は含まれないよ";
     }
@@ -553,11 +552,7 @@ function buildWrongReason(target, requiredAtom) {
 function checkAnswer(target, button) {
     if (isTransitioning || isGameOver) return;
     if (button.classList.contains("correct") || button.classList.contains("wrong")) return;
-
-    if (!selectedAtom) {
-        messageElement.textContent = "先に原子の球を選択してください！";
-        return;
-    }
+    if (!selectedAtom) return;
 
     aimAndShoot(button);
 
