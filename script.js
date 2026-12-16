@@ -57,7 +57,7 @@ const gameData = {
     },
     normal: {
         label: "中級",
-        timeLimit: 45,
+        timeLimit: 60,
         questions: [
             {
                 question: "【式から考えよう】炭素(C)を含む物質をすべて撃て！",
@@ -77,7 +77,7 @@ const gameData = {
                 question: "【物質名から考えよう】水素(H)を含む物質をすべて撃て！",
                 requiredAtom: "H",
                 displayMode: "nameOnly",
-                answers: ["NH3", "CH4", "エタノール"],
+                answers: ["アンモニア", "メタン", "エタノール"],
                 targets: [
                     { name: "H2O", label: "水", elements: ["H", "O"] },
                     { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
@@ -105,7 +105,7 @@ const gameData = {
     },
     hard: {
         label: "上級",
-        timeLimit: 35,
+        timeLimit: 60,
         questions: [
             {
                 question: "【物質名から考えよう】酸素(O)を含む物質をすべて撃て！",
@@ -136,16 +136,16 @@ const gameData = {
                 ]
             },
             {
-                question: "【物質名から考えよう】窒素(N)を含む物質をすべて撃て！",
-                requiredAtom: "N",
-                displayMode: "nameOnly",
-                answers: ["アンモニア", "二酸化窒素", "硝酸"],
+                question: "【式から考えよう】水素(H)を含む物質をすべて撃て！",
+                requiredAtom: "H",
+                displayMode: "formulaOnly",
+                answers: ["NH3", "C6H12O6", "HNO3", "CH3COOH", "H2O2"],
                 targets: [
                     { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
                     { name: "C6H12O6", label: "グルコース", elements: ["C", "H", "O"] },
                     { name: "HNO3", label: "硝酸", elements: ["H", "N", "O"] },
                     { name: "CH3COOH", label: "酢酸", elements: ["C", "H", "O"] },
-                    { name: "NO2", label: "二酸化窒素", elements: ["N", "O"] },
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
                     { name: "H2O2", label: "過酸化水素", elements: ["H", "O"] }
                 ]
             }
@@ -188,6 +188,36 @@ function getTargetReadableText(target) {
     return formatFormula(target.name) + "（" + target.label + "）";
 }
 
+// 構成元素の種類数と化学式の長さから複雑さボーナスを計算する
+function calcComplexityBonus(target) {
+    const elementCount = target.elements ? target.elements.length : 1;
+    const formulaLength = target.name ? target.name.length : 0;
+
+    let elementBonus = 0;
+    if (elementCount >= 4) {
+        elementBonus = 80;
+    } else if (elementCount === 3) {
+        elementBonus = 50;
+    } else if (elementCount === 2) {
+        elementBonus = 20;
+    }
+
+    let lengthBonus = 0;
+    if (formulaLength >= 6) {
+        lengthBonus = 40;
+    } else if (formulaLength >= 4) {
+        lengthBonus = 20;
+    }
+
+    return elementBonus + lengthBonus;
+}
+
+// 現在のコンボ数からコンボボーナスを計算する（2連続目から加算）
+function calcComboBonus(currentCombo) {
+    if (currentCombo <= 1) return 0;
+    return (currentCombo - 1) * 25;
+}
+
 /* =========================
    ゲーム変数
 ========================= */
@@ -196,6 +226,8 @@ let currentLevel = "easy";
 let currentQuestions = [];
 let currentQuestion = 0;
 let score = 0;
+let combo = 0;
+let maxCombo = 0;
 let life = 3;
 let timeLeft = 60;
 let timerInterval = null;
@@ -285,6 +317,8 @@ function startGame() {
     currentQuestions = shuffleArray(levelData.questions);
     currentQuestion = 0;
     score = 0;
+    combo = 0;
+    maxCombo = 0;
     life = 3;
     timeLeft = levelData.timeLimit;
     wrongHistory = [];
@@ -543,7 +577,17 @@ function checkAnswer(target, button) {
             button.classList.remove("pop");
         }, 320);
 
-        score += 100;
+        combo++;
+        if (combo > maxCombo) {
+            maxCombo = combo;
+        }
+
+        const basePoints = 100;
+        const complexityBonus = calcComplexityBonus(target);
+        const comboBonus = calcComboBonus(combo);
+        const earnedPoints = basePoints + complexityBonus + comboBonus;
+
+        score += earnedPoints;
         scoreElement.textContent = score;
 
         remainingAnswers = remainingAnswers.filter(function (answer) {
@@ -551,8 +595,17 @@ function checkAnswer(target, button) {
         });
 
         const readableTarget = getTargetReadableText(target);
+        let bonusText = "";
+        if (complexityBonus > 0 || comboBonus > 0) {
+            const parts = [];
+            if (complexityBonus > 0) parts.push("複雑+" + complexityBonus);
+            if (comboBonus > 0) parts.push(combo + "コンボ+" + comboBonus);
+            bonusText = "（" + parts.join("・") + "）";
+        }
+
         messageElement.innerHTML =
-            "正解！+100点｜" + readableTarget + " は " + target.elements.join("・") + " からできているよ";
+            "正解！+" + earnedPoints + "点" + bonusText + "｜" +
+            readableTarget + " は " + target.elements.join("・") + " からできているよ";
         updateRemaining();
 
         if (remainingAnswers.length === 0) {
@@ -568,6 +621,7 @@ function checkAnswer(target, button) {
         }
 
     } else {
+        combo = 0;
         button.classList.add("wrong");
         triggerScreenShake();
         recordWrongTarget(target);
@@ -581,7 +635,7 @@ function checkAnswer(target, button) {
         }
 
         const reasonText = buildWrongReason(target, requiredAtom);
-        messageElement.innerHTML = "ライフ-1｜" + reasonText;
+        messageElement.innerHTML = "ライフ-1（コンボリセット）｜" + reasonText;
 
         setTimeout(function () {
             button.classList.remove("wrong");
@@ -606,14 +660,14 @@ function renderReviewArea() {
 
     if (wrongHistory.length === 0) {
         reviewArea.innerHTML =
-            '<p class="review-perfect">ノーミス！間違えた物質はありませんでした。</p>';
+            '<p class="review-perfect">ノーミス！間違えた物質はありませんでした。（最大 ' + maxCombo + ' コンボ）</p>';
         reviewArea.classList.remove("hidden");
         return;
     }
 
     const title = document.createElement("p");
     title.className = "review-title";
-    title.textContent = "今回のふりかえり（間違えた物質）";
+    title.textContent = "今回のふりかえり（間違えた物質・最大 " + maxCombo + " コンボ）";
     reviewArea.appendChild(title);
 
     const list = document.createElement("ul");
@@ -654,7 +708,7 @@ function endGame(titleText, reasonText) {
     targetArea.classList.add("hidden");
 
     remainingElement.textContent = reasonText;
-    messageElement.textContent = "最終スコア：" + score + "点";
+    messageElement.textContent = "最終スコア：" + score + "点（最大 " + maxCombo + " コンボ）";
     selectedAtomElement.textContent = "また挑戦してね！";
 
     document.querySelector(".control-area").classList.add("hidden");
