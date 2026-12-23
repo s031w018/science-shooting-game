@@ -4,6 +4,9 @@
      "both"        -> 化学式＋物質名を表示（初級向け）
      "formulaOnly" -> 化学式だけを表示して考えさせる
      "nameOnly"    -> 物質名だけを表示して化学式を想像させる
+   ruleType:
+     "contains"    -> 装填元素を「含む」物質を撃つ（初級・中級）
+     "reaction"    -> 装填元素と「結合・反応する」物質を撃つ（上級）
 ========================= */
 
 const gameData = {
@@ -12,6 +15,7 @@ const gameData = {
         timeLimit: 60,
         questions: [
             {
+                ruleType: "contains",
                 question: "水素(H)を含む物質をすべて撃て！",
                 requiredAtom: "H",
                 displayMode: "both",
@@ -26,6 +30,7 @@ const gameData = {
                 ]
             },
             {
+                ruleType: "contains",
                 question: "酸素(O)を含む物質をすべて撃て！",
                 requiredAtom: "O",
                 displayMode: "both",
@@ -40,6 +45,7 @@ const gameData = {
                 ]
             },
             {
+                ruleType: "contains",
                 question: "炭素(C)を含む物質をすべて撃て！",
                 requiredAtom: "C",
                 displayMode: "both",
@@ -60,34 +66,52 @@ const gameData = {
         timeLimit: 60,
         questions: [
             {
-                question: "【式から考えよう】炭素(C)を含む物質をすべて撃て！",
-                requiredAtom: "C",
-                displayMode: "formulaOnly",
-                answers: ["CO2", "CH4", "C2H5OH"],
-                targets: [
-                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
-                    { name: "H2SO4", label: "硫酸", elements: ["H", "S", "O"] },
-                    { name: "CH4", label: "メタン", elements: ["C", "H"] },
-                    { name: "NO2", label: "二酸化窒素", elements: ["N", "O"] },
-                    { name: "C2H5OH", label: "エタノール", elements: ["C", "H", "O"] },
-                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] }
-                ]
-            },
-            {
+                ruleType: "contains",
                 question: "【物質名から考えよう】水素(H)を含む物質をすべて撃て！",
                 requiredAtom: "H",
                 displayMode: "nameOnly",
                 answers: ["アンモニア", "メタン", "エタノール"],
                 targets: [
-                    { name: "H2O", label: "水", elements: ["H", "O"] },
                     { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
                     { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
                     { name: "O2", label: "酸素", elements: ["O"] },
                     { name: "CH4", label: "メタン", elements: ["C", "H"] },
+                    { name: "NaCl", label: "食塩", elements: ["Na", "Cl"] },
                     { name: "C2H5OH", label: "エタノール", elements: ["C", "H", "O"] }
                 ]
             },
             {
+                ruleType: "contains",
+                question: "【物質名から考えよう】酸素(O)を含む物質をすべて撃て！",
+                requiredAtom: "O",
+                displayMode: "nameOnly",
+                answers: ["二酸化炭素", "硫酸", "過酸化水素"],
+                targets: [
+                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
+                    { name: "H2SO4", label: "硫酸", elements: ["H", "S", "O"] },
+                    { name: "CH4", label: "メタン", elements: ["C", "H"] },
+                    { name: "H2O2", label: "過酸化水素", elements: ["H", "O"] },
+                    { name: "NaCl", label: "食塩", elements: ["Na", "Cl"] }
+                ]
+            },
+            {
+                ruleType: "contains",
+                question: "【物質名から考えよう】炭素(C)を含む物質をすべて撃て！",
+                requiredAtom: "C",
+                displayMode: "nameOnly",
+                answers: ["二酸化炭素", "メタン", "酢酸"],
+                targets: [
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
+                    { name: "H2O", label: "水", elements: ["H", "O"] },
+                    { name: "CH4", label: "メタン", elements: ["C", "H"] },
+                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
+                    { name: "CH3COOH", label: "酢酸", elements: ["C", "H", "O"] },
+                    { name: "O2", label: "酸素", elements: ["O"] }
+                ]
+            },
+            {
+                ruleType: "contains",
                 question: "【式から考えよう】窒素(N)を含む物質をすべて撃て！",
                 requiredAtom: "N",
                 displayMode: "formulaOnly",
@@ -105,48 +129,66 @@ const gameData = {
     },
     hard: {
         label: "上級",
-        timeLimit: 60,
+        timeLimit: 75,
         questions: [
             {
-                question: "【物質名から考えよう】酸素(O)を含む物質をすべて撃て！",
+                ruleType: "reaction",
+                question: "【結合・反応】酸素(O)と結びついて「酸化物」や「水」になる相手をすべて撃て！",
                 requiredAtom: "O",
-                displayMode: "nameOnly",
-                answers: ["二酸化炭素", "硝酸", "酢酸", "過酸化水素"],
+                displayMode: "both",
+                answers: ["H2", "C", "Cu", "Mg"],
                 targets: [
-                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
-                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
-                    { name: "HNO3", label: "硝酸", elements: ["H", "N", "O"] },
-                    { name: "CH3COOH", label: "酢酸", elements: ["C", "H", "O"] },
-                    { name: "CH4", label: "メタン", elements: ["C", "H"] },
-                    { name: "H2O2", label: "過酸化水素", elements: ["H", "O"] }
+                    { name: "H2", label: "水素", elements: ["H"], reaction: "2H2 + O2 → 2H2O（水）" },
+                    { name: "C", label: "炭素", elements: ["C"], reaction: "C + O2 → CO2（二酸化炭素）" },
+                    { name: "Cu", label: "銅", elements: ["Cu"], reaction: "2Cu + O2 → 2CuO（酸化銅）" },
+                    { name: "Mg", label: "マグネシウム", elements: ["Mg"], reaction: "2Mg + O2 → 2MgO（酸化マグネシウム）" },
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"], reason: "すでに酸化されているためこれ以上燃えにくいよ" },
+                    { name: "Ar", label: "アルゴン", elements: ["Ar"], reason: "とても安定な気体で酸素と反応しないよ" }
                 ]
             },
             {
-                question: "【式から考えよう】炭素(C)を含む物質をすべて撃て！",
-                requiredAtom: "C",
-                displayMode: "formulaOnly",
-                answers: ["C6H12O6", "CH3COOH", "C2H5OH"],
-                targets: [
-                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
-                    { name: "C6H12O6", label: "グルコース", elements: ["C", "H", "O"] },
-                    { name: "HNO3", label: "硝酸", elements: ["H", "N", "O"] },
-                    { name: "CH3COOH", label: "酢酸", elements: ["C", "H", "O"] },
-                    { name: "H2O2", label: "過酸化水素", elements: ["H", "O"] },
-                    { name: "C2H5OH", label: "エタノール", elements: ["C", "H", "O"] }
-                ]
-            },
-            {
-                question: "【式から考えよう】水素(H)を含む物質をすべて撃て！",
+                ruleType: "reaction",
+                question: "【結合・反応】水素(H)と直接結びついて分子を作る元素をすべて撃て！",
                 requiredAtom: "H",
-                displayMode: "formulaOnly",
-                answers: ["NH3", "C6H12O6", "HNO3", "CH3COOH", "H2O2"],
+                displayMode: "both",
+                answers: ["O2", "N2", "Cl2"],
                 targets: [
-                    { name: "NH3", label: "アンモニア", elements: ["N", "H"] },
-                    { name: "C6H12O6", label: "グルコース", elements: ["C", "H", "O"] },
-                    { name: "HNO3", label: "硝酸", elements: ["H", "N", "O"] },
-                    { name: "CH3COOH", label: "酢酸", elements: ["C", "H", "O"] },
-                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"] },
-                    { name: "H2O2", label: "過酸化水素", elements: ["H", "O"] }
+                    { name: "O2", label: "酸素", elements: ["O"], reaction: "2H2 + O2 → 2H2O（水）" },
+                    { name: "N2", label: "窒素", elements: ["N"], reaction: "N2 + 3H2 → 2NH3（アンモニア）" },
+                    { name: "Cl2", label: "塩素", elements: ["Cl"], reaction: "H2 + Cl2 → 2HCl（塩化水素）" },
+                    { name: "He", label: "ヘリウム", elements: ["He"], reason: "希ガスはとても安定で他の元素と結合しないよ" },
+                    { name: "CO2", label: "二酸化炭素", elements: ["C", "O"], reason: "水素と直接混ぜても反応しないよ" },
+                    { name: "H2O", label: "水", elements: ["H", "O"], reason: "すでに安定した水分子だよ" }
+                ]
+            },
+            {
+                ruleType: "reaction",
+                question: "【結合・反応】ナトリウム(Na)とイオン結合で「塩（えん）」を作る元素・物質を撃て！",
+                requiredAtom: "Na",
+                displayMode: "formulaOnly",
+                answers: ["Cl2", "O2"],
+                targets: [
+                    { name: "Cl2", label: "塩素", elements: ["Cl"], reaction: "2Na + Cl2 → 2NaCl（塩化ナトリウム）" },
+                    { name: "O2", label: "酸素", elements: ["O"], reaction: "4Na + O2 → 2Na2O（酸化ナトリウム）" },
+                    { name: "Fe", label: "鉄", elements: ["Fe"], reason: "金属どうしなのでイオン結合は作らないよ" },
+                    { name: "Cu", label: "銅", elements: ["Cu"], reason: "金属どうしなのでイオン結合は作らないよ" },
+                    { name: "Ne", label: "ネオン", elements: ["Ne"], reason: "とても安定な気体で反応しないよ" },
+                    { name: "He", label: "ヘリウム", elements: ["He"], reason: "とても安定な気体で反応しないよ" }
+                ]
+            },
+            {
+                ruleType: "reaction",
+                question: "【結合・反応】鉄(Fe)と化合（結びついて）新しい物質を作る相手をすべて撃て！",
+                requiredAtom: "Fe",
+                displayMode: "nameOnly",
+                answers: ["酸素", "硫黄", "塩素"],
+                targets: [
+                    { name: "O2", label: "酸素", elements: ["O"], reaction: "鉄 + 酸素 → 酸化鉄" },
+                    { name: "S", label: "硫黄", elements: ["S"], reaction: "Fe + S → FeS（硫化鉄）" },
+                    { name: "Cl2", label: "塩素", elements: ["Cl"], reaction: "2Fe + 3Cl2 → 2FeCl3（塩化鉄）" },
+                    { name: "Ar", label: "アルゴン", elements: ["Ar"], reason: "安定な気体で鉄とは反応しないよ" },
+                    { name: "Cu", label: "銅", elements: ["Cu"], reason: "金属どうしなので化合しないよ" },
+                    { name: "Al", label: "アルミニウム", elements: ["Al"], reason: "金属どうしなので化合しないよ" }
                 ]
             }
         ]
@@ -158,17 +200,18 @@ const gameData = {
 ========================= */
 
 const atomConfig = {
-    H: { label: "水素 (H)", className: "hydrogen", color: "#f87171" },
-    O: { label: "酸素 (O)", className: "oxygen",   color: "#60a5fa" },
-    C: { label: "炭素 (C)", className: "carbon",   color: "#64748b" },
-    N: { label: "窒素 (N)", className: "nitrogen", color: "#c084fc" }
+    H:  { label: "水素 (H)",      className: "hydrogen", color: "#f87171" },
+    O:  { label: "酸素 (O)",      className: "oxygen",   color: "#60a5fa" },
+    C:  { label: "炭素 (C)",      className: "carbon",   color: "#64748b" },
+    N:  { label: "窒素 (N)",      className: "nitrogen", color: "#c084fc" },
+    Na: { label: "ナトリウム (Na)", className: "sodium",   color: "#fbbf24" },
+    Fe: { label: "鉄 (Fe)",       className: "iron",     color: "#94a3b8" }
 };
 
 /* =========================
    ヘルパー関数
 ========================= */
 
-// 化学式を縦に折り返さないよう span.formula で包んで下付き変換
 function formatFormula(text) {
     const formatted = text.replace(/([A-Za-z\)])(\d+)/g, "$1<sub>$2</sub>");
     return '<span class="formula">' + formatted + "</span>";
@@ -201,7 +244,11 @@ function getTargetReadableText(target) {
     return formatFormula(target.name) + "（" + target.label + "）";
 }
 
-function calcComplexityBonus(target) {
+function calcComplexityBonus(target, ruleType) {
+    if (ruleType === "reaction") {
+        return 60;
+    }
+
     const elementCount = target.elements ? target.elements.length : 1;
     const formulaLength = target.name ? target.name.length : 0;
 
@@ -423,6 +470,7 @@ function loadQuestion() {
 
     const data = currentQuestions[currentQuestion];
     const displayMode = data.displayMode || "both";
+    const ruleType = data.ruleType || "contains";
 
     questionElement.innerHTML = formatFormula(data.question);
     questionNumberElement.textContent = currentQuestion + 1;
@@ -432,7 +480,12 @@ function loadQuestion() {
 
     setLoadedAtom(data.requiredAtom);
 
-    messageElement.textContent = data.requiredAtom + " の弾を装填！正解の物質をタップして撃とう！";
+    if (ruleType === "reaction") {
+        messageElement.textContent = data.requiredAtom + " の弾を装填！結合・反応する相手を撃とう！";
+    } else {
+        messageElement.textContent = data.requiredAtom + " の弾を装填！正解の物質をタップして撃とう！";
+    }
+
     targetArea.innerHTML = "";
 
     const shuffledTargets = shuffleArray(data.targets);
@@ -519,24 +572,34 @@ function triggerScreenShake() {
    誤答履歴の記録と解説メッセージ生成
 ========================= */
 
-function recordWrongTarget(target) {
+function recordWrongTarget(target, ruleType, requiredAtom) {
     const alreadyRecorded = wrongHistory.some(function (item) {
-        return item.name === target.name && item.label === target.label;
+        return item.name === target.name && item.label === target.label && item.ruleType === ruleType;
     });
 
     if (!alreadyRecorded) {
         wrongHistory.push({
             name: target.name,
             label: target.label,
-            elements: [...target.elements]
+            elements: [...target.elements],
+            ruleType: ruleType,
+            requiredAtom: requiredAtom,
+            reason: target.reason || ""
         });
     }
 }
 
-function buildWrongReason(target, requiredAtom) {
+function buildWrongReason(target, requiredAtom, ruleType) {
     const readableTarget = getTargetReadableText(target);
-    const elementList = target.elements.join("・");
 
+    if (ruleType === "reaction") {
+        if (target.reason) {
+            return readableTarget + "：" + target.reason;
+        }
+        return readableTarget + " は「" + requiredAtom + "」とは反応しないよ";
+    }
+
+    const elementList = target.elements.join("・");
     if (!target.elements.includes(requiredAtom)) {
         return readableTarget + " は " + elementList + " でできていて「" + requiredAtom + "」は含まれないよ";
     }
@@ -557,12 +620,13 @@ function checkAnswer(target, button) {
     const currentData = currentQuestions[currentQuestion];
     const requiredAtom = currentData.requiredAtom;
     const displayMode = currentData.displayMode || "both";
+    const ruleType = currentData.ruleType || "contains";
     const targetKey = getTargetKey(target, displayMode);
 
     const isCorrect =
         selectedAtom === requiredAtom &&
-        target.elements.includes(requiredAtom) &&
-        remainingAnswers.includes(targetKey);
+        remainingAnswers.includes(targetKey) &&
+        (ruleType === "reaction" || target.elements.includes(requiredAtom));
 
     if (isCorrect) {
         button.classList.add("correct", "pop");
@@ -576,7 +640,7 @@ function checkAnswer(target, button) {
         }
 
         const basePoints = 100;
-        const complexityBonus = calcComplexityBonus(target);
+        const complexityBonus = calcComplexityBonus(target, ruleType);
         const comboBonus = calcComboBonus(combo);
         const earnedPoints = basePoints + complexityBonus + comboBonus;
 
@@ -591,33 +655,38 @@ function checkAnswer(target, button) {
         let bonusText = "";
         if (complexityBonus > 0 || comboBonus > 0) {
             const parts = [];
-            if (complexityBonus > 0) parts.push("複雑+" + complexityBonus);
+            if (complexityBonus > 0) parts.push(ruleType === "reaction" ? "反応+" + complexityBonus : "複雑+" + complexityBonus);
             if (comboBonus > 0) parts.push(combo + "コンボ+" + comboBonus);
             bonusText = "（" + parts.join("・") + "）";
         }
 
-        messageElement.innerHTML =
-            "正解！+" + earnedPoints + "点" + bonusText + "｜" +
-            readableTarget + " は " + target.elements.join("・") + " からできているよ";
+        if (ruleType === "reaction" && target.reaction) {
+            messageElement.innerHTML =
+                "反応成功！+" + earnedPoints + "点" + bonusText + "｜" + formatFormula(target.reaction);
+        } else {
+            messageElement.innerHTML =
+                "正解！+" + earnedPoints + "点" + bonusText + "｜" +
+                readableTarget + " は " + target.elements.join("・") + " からできているよ";
+        }
         updateRemaining();
 
         if (remainingAnswers.length === 0) {
             isTransitioning = true;
             setTimeout(function () {
                 messageElement.textContent = "全問正解！次の問題へ！";
-            }, 450);
+            }, 600);
 
             setTimeout(function () {
                 currentQuestion++;
                 loadQuestion();
-            }, 1350);
+            }, 1500);
         }
 
     } else {
         combo = 0;
         button.classList.add("wrong");
         triggerScreenShake();
-        recordWrongTarget(target);
+        recordWrongTarget(target, ruleType, requiredAtom);
 
         life--;
         updateLifeDisplay();
@@ -627,7 +696,7 @@ function checkAnswer(target, button) {
             return;
         }
 
-        const reasonText = buildWrongReason(target, requiredAtom);
+        const reasonText = buildWrongReason(target, requiredAtom, ruleType);
         messageElement.innerHTML = "ライフ-1（コンボリセット）｜" + reasonText;
 
         setTimeout(function () {
@@ -676,7 +745,11 @@ function renderReviewArea() {
 
         const elementsSpan = document.createElement("span");
         elementsSpan.className = "review-elements";
-        elementsSpan.textContent = "構成元素：" + item.elements.join("・");
+        if (item.ruleType === "reaction" && item.reason) {
+            elementsSpan.textContent = "ポイント：" + item.reason;
+        } else {
+            elementsSpan.textContent = "構成元素：" + item.elements.join("・");
+        }
 
         li.appendChild(substanceSpan);
         li.appendChild(elementsSpan);
