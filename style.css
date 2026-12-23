@@ -374,6 +374,12 @@ button {
 .oxygen   { background: #60a5fa; }
 .carbon   { background: #64748b; }
 .nitrogen { background: #c084fc; }
+.hydrogen { background: #f87171; }
+.oxygen   { background: #60a5fa; }
+.carbon   { background: #64748b; }
+.nitrogen { background: #c084fc; }
+.sodium   { background: #fbbf24; color: #451a03; }
+.iron     { background: #94a3b8; }
 
 #selected-atom {
     font-size: 14px;
